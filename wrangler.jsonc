@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cop-aid-companion-rest",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cop-aid-companion-d1",
+          "database_id": "a13e65d5-2ee3-4b7d-adcf-07e296814f97"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "a6f16d7cef694932951d4a6c006227ed",
+            "binding": "SECRET",
+            "secret_name": "secret"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
